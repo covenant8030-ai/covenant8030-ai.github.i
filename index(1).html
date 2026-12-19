@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The official website of Sam — student, gamer, and creator.">
+  <meta name="theme-color" content="#080b16">
+  <title>Sam | Official Website</title>
+  <style>
+    :root {
+      --bg: #080b16;
+      --panel: rgba(255,255,255,.055);
+      --text: #f7f8ff;
+      --muted: #a7aec4;
+      --accent: #8b7cff;
+      --accent2: #31d6c5;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(103,82,255,.20), transparent 34rem),
+        radial-gradient(ellipse at 90% 35%, rgba(27,204,189,.11), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(8,11,22,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 1.35rem; font-weight: 850; letter-spacing: -.06em; }
+    .brand span { color: var(--accent2); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: white; }
+    .menu { display: none; border: 1px solid var(--line); color: white; background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; padding: 90px 0; }
+    .eyebrow { color: var(--accent2); font-size: .78rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 800; }
+    h1 { font-size: clamp(3.5rem, 8vw, 6.8rem); line-height: .98; letter-spacing: -.075em; margin: 18px 0 25px; }
+    h1 span { background: linear-gradient(100deg, #a99cff, #45e4d2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .intro { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 21px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { color: #071014; background: linear-gradient(110deg, #a99cff, #45e4d2); border: 0; }
+    .btn:hover { transform: translateY(-3px); }
+    .visual { min-height: 390px; display: grid; place-items: center; position: relative; }
+    .orb { width: min(340px, 75vw); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, rgba(139,124,255,.9), rgba(49,214,197,.65)); filter: blur(.2px); box-shadow: 0 0 100px rgba(139,124,255,.25); display: grid; place-items: center; }
+    .orb-inner { width: 78%; aspect-ratio: 1; border-radius: 50%; background: #101528; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; font-size: clamp(5rem, 12vw, 8rem); font-weight: 900; letter-spacing: -.1em; }
+    .float-tag { position: absolute; background: rgba(17,23,42,.9); border: 1px solid var(--line); border-radius: 13px; padding: 10px 15px; color: #e9ecff; box-shadow: 0 15px 40px rgba(0,0,0,.25); }
+    .tag-one { top: 12%; right: 0; } .tag-two { bottom: 12%; left: 0; }
+    section { padding: 85px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.055em; margin-top: 8px; }
+    .section-head p { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .card .symbol { font-size: 1.7rem; margin-bottom: 15px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .about-box { display: grid; grid-template-columns: .8fr 1.2fr; gap: 35px; padding: 35px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(130deg, rgba(139,124,255,.12), rgba(49,214,197,.06)); }
+    .about-mark { min-height: 210px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(139,124,255,.25), rgba(49,214,197,.15)); font-size: 5rem; font-weight: 900; }
+    .about-box p { color: var(--muted); margin: 12px 0; }
+    .contact { text-align: center; padding: 55px 25px; border: 1px solid var(--line); border-radius: 25px; background: var(--panel); }
+    .contact p { color: var(--muted); margin: 12px auto 24px; max-width: 540px; }
+    footer { padding: 30px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 75px 0 45px; gap: 20px; }
+      .visual { min-height: 320px; }
+      .cards { grid-template-columns: 1fr; }
+      .about-box { grid-template-columns: 1fr; padding: 22px; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 5%; background: #0b1020; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">SAM<span>.</span></a>
+      <button class="menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Welcome to my official website</div>
+        <h1>I'm <span>Sam.</span></h1>
+        <p class="intro">A student, gamer, and creator focused on learning, improving, and building something meaningful. This is my space on the internet.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Discover my story</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Sam monogram graphic">
+        <div class="orb"><div class="orb-inner">S.</div></div>
+        <div class="float-tag tag-one">🎮 Gamer</div>
+        <div class="float-tag tag-two">📚 Student</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>Learning. Playing. Growing.</h2>
+        </div>
+        <div class="about-box">
+          <div class="about-mark">S.</div>
+          <div>
+            <h3>My name is Sam</h3>
+            <p>I'm a student with a strong interest in gaming and digital creativity. I enjoy discovering new ideas, developing my skills, and taking on new challenges.</p>
+            <p>This website is my official online home — a place to introduce myself and share what I'm interested in as I continue to grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What I'm into</div>
+          <h2>My interests</h2>
+          <p>A few things that are part of my journey.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="symbol">🎮</div><h3>Gaming</h3><p>I enjoy gaming, improving my skills, and connecting with the gaming community.</p></article>
+          <article class="card"><div class="symbol">📚</div><h3>Education</h3><p>I'm committed to learning, gaining knowledge, and building a better future.</p></article>
+          <article class="card"><div class="symbol">✨</div><h3>Creativity</h3><p>I like exploring digital ideas and finding new ways to express myself online.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Thanks for visiting.</h2>
+          <p>This is the beginning of my online journey. You can add your social media links and contact details here whenever you're ready.</p>
+          <a class="btn primary" href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> Sam. All rights reserved.</span><span>Built with purpose.</span></div></footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
